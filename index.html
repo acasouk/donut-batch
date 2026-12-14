@@ -327,7 +327,7 @@ function finalScreen(){sendLive();
   const optM=MONTHS.map((_,k)=>optProfit(k));
   const maxP=Math.max(...optM,...S.stats.map(t=>t.profit));const pTop=Math.ceil(maxP/2000)*2000;const pMin=Math.min(0,Math.floor(Math.min(...S.stats.map(t=>t.profit))/2000)*2000);
   const ch2=lineChart({title:"Monthly profit: actual vs. optimal solution",labels,bands,yfmt:v=>"$"+(v/1000)+"k",ymin:pMin,ymax:pTop,step:2000,
-    series:[{name:"Actual profit",type:"bar",color:"#2b5797",values:S.stats.map(t=>t.profit)},{name:"Optimal solution (critical fractile)",color:"#b26a00",values:optM,dash:"6 4"}] });
+    series:[{name:"Actual profit",type:"bar",color:"#2b5797",values:S.stats.map(t=>t.profit)},{name:"Optimal solution (one batch per semester)",color:"#b26a00",values:optM,dash:"6 4"}] });
   const over=S.stats.map((t,k)=>{const R=ROUNDS[ROUND_OF(k)];return t.left*(R.cost-R.salvage)});
   const under=S.stats.map((t,k)=>{const R=ROUNDS[ROUND_OF(k)];return t.lost*(R.price-R.cost+R.goodwill)+(R.overflow?t.o*(R.overflow+R.delivery-R.cost):0)});
   const ch3=stackedSVG({title:"What your mistakes cost you each month",labels,bands,a:over,b:under,aName:"Too many (donated leftovers)",bName:"Too few (lost sales, South Side premium)",aColor:"#b26a00",bColor:"#6a3d9a"});
