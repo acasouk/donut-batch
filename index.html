@@ -96,9 +96,9 @@ const PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBA
 const DAYS=30, MAXQ=600, BASE_SEED=2668;
 const MONTHS=["January 2027","February 2027","March 2027","April 2027","May 2027","June 2027","July 2027","August 2027","September 2027","October 2027","November 2027","December 2027"];
 const ROUNDS=[
-  {title:"Round 1 · Spring semester (Jan–Apr)",season:"January–April",months:[0,4],mu:240,sd:60,price:2.40,cost:0.60,salvage:0,goodwill:0,overflow:null,delivery:0,advisor:false,analyst:false,best:280},
-  {title:"Round 2 · Summer semester (May–Aug)",season:"May–August",months:[4,8],mu:120,sd:20,price:2.40,cost:0.60,salvage:0,goodwill:0,overflow:0.60,delivery:0.20,advisor:false,analyst:true,best:107},
-  {title:"Round 3 · Autumn semester (Sep–Dec)",season:"September–December",months:[8,12],mu:240,sd:90,price:2.60,cost:0.75,salvage:0,goodwill:0,overflow:0.90,delivery:1.00,advisor:true,analyst:true,best:264}
+  {title:"Spring Semester (Jan–Apr)",season:"January–April",months:[0,4],mu:240,sd:60,price:2.40,cost:0.60,salvage:0,goodwill:0,overflow:null,delivery:0,advisor:false,analyst:false,best:280},
+  {title:"Summer Semester (May–Aug)",season:"May–August",months:[4,8],mu:120,sd:20,price:2.40,cost:0.60,salvage:0,goodwill:0,overflow:0.60,delivery:0.20,advisor:false,analyst:true,best:107},
+  {title:"Autumn Semester (Sep–Dec)",season:"September–December",months:[8,12],mu:240,sd:90,price:2.60,cost:0.75,salvage:0,goodwill:0,overflow:0.90,delivery:1.00,advisor:true,analyst:true,best:264}
 ];
 const ROUND_OF=m=>m<4?0:(m<8?1:2);
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -208,7 +208,7 @@ function welcome(){
 <p class="small" style="margin:10px 0 0;color:var(--gray)">Inspired by a campus landmark; all figures are invented for teaching.</p>
       <label for="nick">Your nickname</label>
       <input id="nick" type="text" maxlength="24" placeholder="e.g., Glazed Guru" value="${esc(S.nick)}">
-      <p style="margin-top:14px"><button class="btn" id="start">Start</button></p>
+      <p style="margin-top:14px"><button class="btn" id="start">Start the Spring Semester Operations</button></p>
     </div>
   </div></div>`;
   const go=()=>{const v=document.getElementById("nick").value.trim();if(!v){document.getElementById("nick").focus();return}
@@ -246,7 +246,7 @@ function play(){
   let banner="";
   if(roundDone){const ks=[...Array(12).keys()].filter(k=>ROUND_OF(k)===r);const p=ks.reduce((a,k)=>a+S.stats[k].profit,0),op=ks.reduce((a,k)=>a+optProfit(k),0);
     const avgQ=ks.reduce((a,k)=>a+S.batches[k],0)/ks.length;
-    banner=`<div class="card new" style="font-size:1.05rem"><b>${R.title.split(" · ")[0]} complete.</b> Average batch ${avgQ.toFixed(0)} · actual profit <b>${fmt0(p)}</b> · optimal solution profit <b>${fmt0(op)}</b>. Press <b>Start ${ROUNDS[r+1].title.split(" · ")[0]}</b> below when your instructor says so.</div>`}
+    banner=`<div class="card new" style="font-size:1.05rem"><b>${R.title.split(" (")[0]} complete.</b> Average batch ${avgQ.toFixed(0)} · actual profit <b>${fmt0(p)}</b> · optimal solution profit <b>${fmt0(op)}</b>. Press <b>Start the ${["Spring","Summer","Autumn"][r+1]} Semester Operations</b> below when your instructor says so.</div>`}
   app.innerHTML=`${banner}
   <div class="bar"><span class="pill r">${R.title}</span><span class="pill">Month ${within} of ${len} · ${MONTHS[m]}</span><span class="pill">${esc(S.nick)} · total profit ${fmt0(cum)}</span></div>
   <div class="layout">
@@ -260,7 +260,7 @@ function play(){
         <div id="chart"></div>
         <div class="legend"><span class="sw" style="background:#2b5797"></span>covered by your batch${R.overflow?'<span class="sw" style="background:#6a3d9a"></span>covered by South Side':'<span class="sw" style="background:#b26a00"></span>customers turned away'}</div>
         <div id="after" class="${S.baked?"":"hidden"}" style="margin-top:10px">
-                    <p class="center"><button class="btn" id="next">${m<MONTHS.length-1?(m+1===R.months[1]?"Start "+ROUNDS[r+1].title.split(" · ")[0]:"Next month"):"See my summary"}</button> <button class="link" id="skip">Skip animation</button></p>
+                    <p class="center"><button class="btn" id="next">${m<MONTHS.length-1?(m+1===R.months[1]?"Start the "+["Spring","Summer","Autumn"][r+1]+" Semester Operations":"Next month"):"See my summary"}</button> <button class="link" id="skip">Skip animation</button></p>
         </div>
         <p class="center"><button class="link ${S.baked?"hidden":""}" id="skip2">Skip animation</button></p>
       </div>
@@ -335,7 +335,7 @@ function finalScreen(){sendLive();
      .replace("{profits}",encodeURIComponent(S.stats.map(t=>Math.round(t.profit)).join(","))).replace("{p1}",Math.round(per[0].p)).replace("{p2}",Math.round(per[1].p)).replace("{p3}",Math.round(per[2].p)):"";
   app.innerHTML=`
   <div class="card"><h2>Your year, ${esc(S.nick)}</h2>
-    <div class="tablewrap"><table><tr><th>Round</th><th>Forecast demand</th><th>Average batch</th><th>Actual profit</th><th>Optimal solution profit</th><th>Optimal solution − actual</th></tr>
+    <div class="tablewrap"><table><tr><th>Semester</th><th>Forecast demand</th><th>Average batch</th><th>Actual profit</th><th>Optimal solution profit</th><th>Optimal solution − actual</th></tr>
       ${per.map((x,r)=>`<tr><td>${ROUNDS[r].title}</td><td>${ROUNDS[r].mu}</td><td>${x.avgQ.toFixed(0)}</td><td>${fmt0(x.p)}</td><td>${fmt0(x.op)}</td><td>${fmt0(Math.round(x.op)-Math.round(x.p))}</td></tr>`).join("")}
       <tr><td><b>Total</b></td><td></td><td></td><td><b>${fmt0(total)}</b></td><td><b>${fmt0(totalOpt)}</b></td><td><b>${fmt0(Math.round(totalOpt)-Math.round(total))}</b></td></tr></table>
       <p class="small" style="margin:6px 0 0">Optimal solution profit: what you would have earned baking one batch per semester set by the critical fractile (coming up next). A negative difference means demand happened to favor your batch that semester.</p></div>
