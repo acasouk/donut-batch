@@ -203,7 +203,7 @@ function welcome(){
       <h2>Welcome to High Street</h2>
       <p>Buckeye Donuts has served Ohio State students on High Street since 1969, open 24 hours a day.</p>
       <p><b>You run the overnight batch at the campus store.</b> Each month you choose how many donuts to bake every night. Customers arrive; you sell what you baked.</p>
-      <p>You will run the store for all of 2027, in three semesters: spring, summer and autumn. That is <b>12 months, 30 days each.</b> Your goal is the highest total profit.</p>
+      <p>You will run the store for all of 2027, in three semesters: Spring, Summer and Autumn. That is <b>12 months, 30 days each.</b> Your goal is the highest total profit.</p>
       <div class="hint" style="font-size:.9rem;color:var(--ink)">At the start of each semester you get a demand forecast (the daily average and standard deviation) and last year’s demand chart.</div>
 <p class="small" style="margin:10px 0 0;color:var(--gray)">Inspired by a campus landmark; all figures are invented for teaching.</p>
       <label for="nick">Your nickname</label>
@@ -342,9 +342,7 @@ function finalScreen(){sendLive();
     ${url?`<p class="center" style="margin-top:14px"><a href="${url}" target="_blank" rel="noopener"><button class="btn">Send my score</button></a></p>
     <p class="small center">Opens a short form with your numbers filled in. Press Submit there.</p>`:""}
   </div>
-  <div class="card new"><h2>Next: build your own advisor in Excel</h2>
-    <p style="margin:0">Download the <a href="Donut%20Grid%20starter.xlsx" download>starter grid</a>: last autumn’s demand is already in column A. Write one formula in B5, copy it across and down, and the cheapest batch appears at the bottom.</p>
-    <p class="small" style="margin:6px 0 0">Stuck? <a href="Donut%20Advisor.xlsx" download>Finished workbook</a></p></div>
+  <div class="card new"><h2>Next: the advisor, straight from the data</h2> <p style="margin:0">The <a href="Donut%20Advisor.xlsx" download>finished workbook</a> (sheet Autumn grid) finds the cheapest batch from last Autumn’s demand: one formula in B5, copied across and down.</p> <p class="small" style="margin:6px 0 0">Want to build it yourself? <a href="Donut%20Grid%20starter.xlsx" download>Starter grid</a></p></div>
   <div class="card">${ch1}</div><div class="card">${ch2}</div><div class="card">${ch3}</div>
   <p class="center"><b>Thank you for playing!</b></p>`;
 }
